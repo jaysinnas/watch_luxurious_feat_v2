@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				background: #f4f4f4;
+				margin: 0;
+				padding: 0;
+			}
+			.container {
+				max-width: 600px;
+				margin: 30px auto;
+				background: #fff;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.header {
+				background: #000;
+				color: #c9a84c;
+				padding: 30px;
+				text-align: center;
+				border-bottom: 2px solid #c9a84c;
+			}
+			.content {
+				padding: 30px;
+				color: #333;
+			}
+			.footer {
+				background: #000;
+				padding: 20px;
+				text-align: center;
+				color: #c9a84c;
+				font-size: 12px;
+			}
+			.btn {
+				display: inline-block;
+				background: #c9a84c;
+				color: #000;
+				padding: 12px 25px;
+				text-decoration: none;
+				border-radius: 5px;
+				font-weight: bold;
+				margin: 20px 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="header">
+				<h1>⌚ WATCH LUXE</h1>
+			</div>
+			<div class="content">
+				{% if status == 'shipped' %}
+					<h2>📦 Votre commande est en route !</h2>
+					<p>Bonjour
+						{{ user.firstName }}, votre commande #{{ order.id }}
+						a été expédiée.</p>
+				{% elseif status == 'delivered' %}
+					<h2>🎉 Commande livrée !</h2>
+					<p>Bonjour
+						{{ user.firstName }}, votre commande #{{ order.id }}
+						a bien été livrée.</p>
+				{% elseif status == 'cancelled' %}
+					<h2>❌ Commande annulée</h2>
+					<p>Bonjour
+						{{ user.firstName }}, votre commande #{{ order.id }}
+						a été annulée.</p>
+				{% endif %}
+				<a href="{{ url('app_home') }}" class="btn">Visiter Watch Luxe</a>
+			</div>
+			<div class="footer">
+				<p>©
+					{{ "now"|date("Y") }}
+					Watch Luxe — Tous droits réservés</p>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ product.name }}
+	— Watch Luxe
+{% endblock %}
+
+{% block body %}
+<div
+	class="container mt-5">
+
+	{# Breadcrumb #}
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb" style="background: transparent;">
+			<li class="breadcrumb-item">
+				<a href="{{ path('app_home') }}" style="color: #c9a84c;">Accueil</a>
+			</li>
+			<li class="breadcrumb-item">
+				<a href="{{ path('product_index') }}" style="color: #c9a84c;">Catalogue</a>
+			</li>
+			<li class="breadcrumb-item active" style="color: #999;">{{ product.name }}</li>
+		</ol>
+	</nav>
+
+	<div
+		class="row g-5">
+
+		{# Images #}
+		<div class="col-md-6">
+			{% if product.images is not empty %}
+				<img src="/uploads/products/{{ product.images.first.filename }}" class="img-fluid rounded w-100" style="height: 500px; object-fit: cover; border: 1px solid #c9a84c;" alt="{{ product.name }}">
+				{% if product.images|length > 1 %}
+					<div class="row mt-3 g-2">
+						{% for image in product.images %}
+							<div class="col-3">
+								<img src="/uploads/products/{{ image.filename }}" class="img-fluid rounded" style="height: 80px; object-fit: cover; border: 1px solid #333; cursor: pointer;" alt="{{ product.name }}">
+							</div>
+						{% endfor %}
+					</div>
+				{% endif %}
+			{% else %}
+				<div style="height: 500px; background: #1a1a1a; display: flex; align-items: center;
+						                            justify-content: center; border: 1px solid #c9a84c; border-radius: 8px;">
+					<span style="font-size: 8rem;">⌚</span>
+				</div>
+			{% endif %}
+		</div>
+
+		{# Informations produit #}
+		<div class="col-md-6">
+			<p style="color: #c9a84c; letter-spacing: 3px; font-size: 0.9rem;">{{ product.brand }}</p>
+			<h1 style="font-size: 2rem; letter-spacing: 1px;">{{ product.name }}</h1>
+
+			{# Badges #}
+			<div class="mb-3">
+				{% if product.isLuxurious %}
+					<span class="badge-luxe me-2">👑 Luxurious</span>
+				{% endif %}
+				{% if product.isPromotion %}
+					<span class="badge-promo">🏷️ Promotion</span>
+				{% endif %}
+				{% if product.gender == 'homme' %}
+					<span class="ms-2" style="color: #999;">👔 Homme</span>
+				{% elseif product.gender == 'femme' %}
+					<span class="ms-2" style="color: #999;">👗 Femme</span>
+				{% endif %}
+			</div>
+
+			{# Prix #}
+			<div class="mb-4">
+				{% if product.discountPrice %}
+					<span class="price" style="font-size: 2rem;">{{ product.discountPrice | number_format(2) }}
+						€</span>
+					<span class="price-old ms-3" style="font-size: 1.2rem;">{{ product.price | number_format(2) }}
+						€</span>
+					<span class="badge-promo ms-2">-{{ product.discountPercentage }}%</span>
+				{% else %}

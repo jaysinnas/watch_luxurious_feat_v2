@@ -1,0 +1,186 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Watch Luxe — Montres de Luxe
+{% endblock %}
+
+{% block body %}
+
+	{# Hero Section #}
+	<div style="background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%); min-height: 80vh; display: flex; align-items: center; border-bottom: 1px solid #c9a84c;">
+		<div class="container text-center">
+			<p style="color: #c9a84c; letter-spacing: 5px; font-size: 0.9rem;">COLLECTION EXCLUSIVE</p>
+			<h1 style="font-size: 4rem; font-weight: bold; letter-spacing: 3px;">L'ART DU TEMPS</h1>
+			<p style="color: #999; font-size: 1.2rem; max-width: 500px; margin: 0 auto 2rem;">
+				Découvrez notre collection de montres de luxe pour hommes et femmes
+			</p>
+			<a href="{{ path('product_index') }}" class="btn btn-gold btn-lg px-5 py-3 me-3">
+				Découvrir la collection
+			</a>
+			<a href="{{ path('product_luxurious') }}" class="btn btn-outline-gold btn-lg px-5 py-3">
+				Collection Luxurious
+			</a>
+		</div>
+	</div>
+
+	{# Catégories #}
+	<div class="container mt-5">
+		<div class="row g-4">
+			<div class="col-md-3">
+				<a href="{{ path('product_homme') }}" class="text-decoration-none">
+					<div class="card text-center p-4 h-100">
+						<div style="font-size: 3rem;">🕐</div>
+						<h4 style="color: #c9a84c;">Collection Homme</h4>
+						<p class="text-muted">Élégance masculine</p>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('product_femme') }}" class="text-decoration-none">
+					<div class="card text-center p-4 h-100">
+						<div style="font-size: 3rem;">💎</div>
+						<h4 style="color: #c9a84c;">Collection Femme</h4>
+						<p class="text-muted">Raffinement féminin</p>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('product_luxurious') }}" class="text-decoration-none">
+					<div class="card text-center p-4 h-100">
+						<div style="font-size: 3rem;">👑</div>
+						<h4 style="color: #c9a84c;">Luxurious</h4>
+						<p class="text-muted">Le summum du luxe</p>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('product_promotion') }}" class="text-decoration-none">
+					<div class="card text-center p-4 h-100">
+						<div style="font-size: 3rem;">🏷️</div>
+						<h4 style="color: #c0392b;">Promotions</h4>
+						<p class="text-muted">Offres exclusives</p>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	{# Promotions #}
+	{% if promotions is not empty %}
+		<div class="container mt-5">
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h2 style="color: #c9a84c; letter-spacing: 2px;">🏷️ PROMOTIONS</h2>
+				<a href="{{ path('product_promotion') }}" class="btn btn-outline-gold">Voir tout</a>
+			</div>
+			<div class="row g-4">
+				{% for product in promotions|slice(0, 4) %}
+					<div class="col-md-3">
+						<div class="card h-100">
+							<div class="position-relative">
+								{% if product.images is not empty %}
+									<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+								{% else %}
+									<div style="height: 220px; background: #333; display: flex; align-items: center; justify-content: center;">
+										<span style="font-size: 4rem;">⌚</span>
+									</div>
+								{% endif %}
+								<span class="position-absolute top-0 end-0 m-2 badge-promo">
+									-{{ product.discountPercentage }}%
+								</span>
+							</div>
+							<div class="card-body">
+								<p style="color: #c9a84c; font-size: 0.8rem;">{{ product.brand }}</p>
+								<h6 class="card-title">{{ product.name }}</h6>
+								<div>
+									<span class="price">{{ product.finalPrice | number_format(2) }}
+										€</span>
+									<span class="price-old ms-2">{{ product.price | number_format(2) }}
+										€</span>
+								</div>
+							</div>
+							<div class="card-footer border-0 bg-transparent">
+								<a href="{{ path('product_show', {slug: product.slug}) }}" class="btn btn-gold w-100">Voir la montre</a>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	{% endif %}
+
+	{# Nouveautés #}
+	<div class="container mt-5">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<h2 style="color: #c9a84c; letter-spacing: 2px;">✨ NOUVEAUTÉS</h2>
+			<a href="{{ path('product_index') }}" class="btn btn-outline-gold">Voir tout</a>
+		</div>
+		<div class="row g-4">
+			{% for product in featured|slice(0, 4) %}
+				<div class="col-md-3">
+					<div class="card h-100">
+						{% if product.images is not empty %}
+							<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+						{% else %}
+							<div style="height: 220px; background: #333; display: flex; align-items: center; justify-content: center;">
+								<span style="font-size: 4rem;">⌚</span>
+							</div>
+						{% endif %}
+						<div class="card-body">
+							<p style="color: #c9a84c; font-size: 0.8rem;">{{ product.brand }}</p>
+							<h6 class="card-title">{{ product.name }}</h6>
+							<span class="price">{{ product.finalPrice | number_format(2) }}
+								€</span>
+							{% if product.isLuxurious %}
+								<span class="badge-luxe ms-2">Luxurious</span>
+							{% endif %}
+						</div>
+						<div class="card-footer border-0 bg-transparent">
+							<a href="{{ path('product_show', {slug: product.slug}) }}" class="btn btn-gold w-100">Voir la montre</a>
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+	{# Section Luxurious #}
+	{% if luxurious is not empty %}
+		<div style="background: linear-gradient(135deg, #1a1a1a, #000); margin-top: 5rem; padding: 5rem 0; border-top: 1px solid #c9a84c; border-bottom: 1px solid #c9a84c;">
+			<div class="container">
+				<div class="text-center mb-5">
+					<p style="color: #c9a84c; letter-spacing: 5px;">PRESTIGE & EXCELLENCE</p>
+					<h2 style="font-size: 2.5rem; letter-spacing: 3px;">👑 COLLECTION LUXURIOUS</h2>
+				</div>
+				<div class="row g-4">
+					{% for product in luxurious|slice(0, 4) %}
+						<div class="col-md-3">
+							<div class="card h-100" style="border-color: #c9a84c;">
+								{% if product.images is not empty %}
+									<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+								{% else %}
+									<div style="height: 220px; background: #222; display: flex; align-items: center; justify-content: center;">
+										<span style="font-size: 4rem;">👑</span>
+									</div>
+								{% endif %}
+								<div class="card-body">
+									<p style="color: #c9a84c; font-size: 0.8rem;">{{ product.brand }}</p>
+									<h6 class="card-title">{{ product.name }}</h6>
+									<span class="price">{{ product.price | number_format(2) }}
+										€</span>
+								</div>
+								<div class="card-footer border-0 bg-transparent">
+									<a href="{{ path('product_show', {slug: product.slug}) }}" class="btn btn-gold w-100">Découvrir</a>
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+				<div class="text-center mt-4">
+					<a href="{{ path('product_luxurious') }}" class="btn btn-outline-gold btn-lg px-5">
+						Voir toute la collection Luxurious
+					</a>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+
+{% endblock %}

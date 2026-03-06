@@ -1,0 +1,120 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content %}
+	<div class="row g-4 mb-4">
+		<div class="col-md-3">
+			<div class="card text-white" style="background: #27ae60;">
+				<div class="card-body">
+					<h5>📦 Commandes</h5>
+					<h2>{{ stats.total_orders }}</h2>
+					<small>{{ stats.paid_orders }}
+						payées</small>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card text-white" style="background: #2980b9;">
+				<div class="card-body">
+					<h5>👥 Clients</h5>
+					<h2>{{ stats.total_users }}</h2>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card text-white" style="background: #8e44ad;">
+				<div class="card-body">
+					<h5>⌚ Produits</h5>
+					<h2>{{ stats.total_products }}</h2>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card text-white" style="background: #c9a84c;">
+				<div class="card-body">
+					<h5>🏷️ Stock faible</h5>
+					<h2>{{ stats.low_stock | length }}</h2>
+					<small>produits à réapprovisionner</small>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div
+		class="row g-4">
+		{# Dernières commandes #}
+		<div class="col-md-8">
+			<div class="card">
+				<div class="card-header">
+					<h5>📦 Dernières commandes</h5>
+				</div>
+				<div class="card-body p-0">
+					<table class="table mb-0">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Client</th>
+								<th>Total</th>
+								<th>Statut</th>
+								<th>Date</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for order in stats.recent_orders %}
+								<tr>
+									<td>#{{ order.id }}</td>
+									<td>{{ order.user.firstName }}
+										{{ order.user.lastName }}</td>
+									<td>{{ order.total | number_format(2) }}
+										€</td>
+									<td>
+										<span class="badge {{ order.status == 'paid' ? 'bg-success' : 'bg-warning' }}">
+											{{ order.status }}
+										</span>
+									</td>
+									<td>{{ order.createdAt | date('d/m/Y') }}</td>
+								</tr>
+							{% else %}
+								<tr>
+									<td colspan="5" class="text-center text-muted">Aucune commande</td>
+								</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		{# Stock faible #}
+		<div class="col-md-4">
+			<div class="card border-warning">
+				<div class="card-header text-warning">
+					<h5>⚠️ Stock faible</h5>
+				</div>
+				<div class="card-body p-0">
+					<table class="table mb-0">
+						<thead>
+							<tr>
+								<th>Produit</th>
+								<th>Stock</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for product in stats.low_stock %}
+								<tr class="{{ product.stock == 0 ? 'table-danger' : 'table-warning' }}">
+									<td>{{ product.name }}</td>
+									<td>
+										<strong>{{ product.stock }}</strong>
+									</td>
+								</tr>
+							{% else %}
+								<tr>
+									<td colspan="2" class="text-center text-muted">Tout est en stock ✅</td>
+								</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
