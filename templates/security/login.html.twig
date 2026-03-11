@@ -1,34 +1,61 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion — Watch Luxe
+{% endblock %}
 
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
+	<div class="container mt-5" style="max-width: 500px;">
+		<div class="card" style="border-color: #c9a84c;">
+			<div class="card-header text-center" style="background: #000; border-bottom: 1px solid #c9a84c;">
+				<h3 style="color: #c9a84c; letter-spacing: 2px;">🔐 CONNEXION</h3>
+			</div>
+			<div class="card-body p-4">
 
-    {% if app.user %}
-        <div class="mb-3">
-            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
-        </div>
-    {% endif %}
+				{% if error %}
+					<div class="alert alert-danger">
+						{{ error.messageKey | trans(error.messageData, 'security') }}
+					</div>
+				{% endif %}
 
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-    <label for="inputEmail">Email</label>
-    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
-    <label for="inputPassword">Password</label>
-    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+				{% if app.user %}
+					<div class="alert alert-info">
+						Vous êtes connecté en tant que
+						{{ app.user.userIdentifier }}.
+						<a href="{{ logout_path() }}" style="color: #c9a84c;">Déconnexion</a>
+					</div>
+				{% endif %}
 
-    <div class="checkbox mb-3">
-        <label>
-            <input type="checkbox" name="_remember_me"> Remember me
-        </label>
-    </div>
+				<form method="post">
+					<div class="mb-3">
+						<label style="color: #c9a84c;">Email</label>
+						<input type="email" value="{{ last_username }}" name="email" class="form-control bg-dark text-white border-secondary" autocomplete="email" required autofocus>
+					</div>
+					<div class="mb-3">
+						<label style="color: #c9a84c;">Mot de passe</label>
+						<input type="password" name="password" class="form-control bg-dark text-white border-secondary" autocomplete="current-password" required>
+					</div>
+					<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+					<div class="mb-3 form-check">
+						<input type="checkbox" name="_remember_me" class="form-check-input" id="remember">
+						<label class="form-check-label" for="remember" style="color: #ccc;">
+							Se souvenir de moi
+						</label>
+					</div>
+					<button type="submit" class="btn btn-gold w-100 btn-lg">
+						Se connecter
+					</button>
+				</form>
 
-    <button class="btn btn-lg btn-primary" type="submit">
-        Sign in
-    </button>
-</form>
+				<hr style="border-color: #333;">
+				<div class="text-center">
+					<a href="{{ path('app_forgot_password_request') }}" style="color: #c9a84c; display: block; margin-bottom: 10px;">
+						🔑 Mot de passe oublié ?
+					</a>
+					<a href="{{ path('app_register') }}" style="color: #c9a84c;">
+						Pas encore de compte ? S'inscrire
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
 {% endblock %}

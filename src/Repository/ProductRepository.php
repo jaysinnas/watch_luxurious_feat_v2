@@ -111,4 +111,19 @@ class ProductRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function search(string $query): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.isActive = true')
+            ->andWhere(
+                'p.name LIKE :query OR 
+             p.brand LIKE :query OR 
+             p.description LIKE :query OR
+             p.reference LIKE :query'
+            )
+            ->setParameter('query', '%' . $query . '%')
+            ->orderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

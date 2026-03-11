@@ -1,4 +1,4 @@
-<h1>Hi! Please confirm your email!</h1>
+{# <h1>Hi! Please confirm your email!</h1>
 
 <p>
     Please confirm your email address by clicking the following link: <br><br>
@@ -8,4 +8,45 @@
 
 <p>
     Cheers!
-</p>
+</p> #}
+
+{% block subject %}✅ Confirmez votre email — Watch Luxe
+{% endblock %}
+
+{% block body_html %}
+	<!DOCTYPE html>
+	<html>
+		<body style="background: #000; color: #fff; font-family: Arial, sans-serif; padding: 20px;">
+			<div style="max-width: 600px; margin: 0 auto; border: 1px solid #c9a84c; border-radius: 8px;">
+				<div style="background: #c9a84c; padding: 20px; text-align: center;">
+					<h1 style="color: #000; margin: 0;">⌚ WATCH LUXE</h1>
+				</div>
+				<div style="padding: 30px;">
+					<h2 style="color: #c9a84c;">✅ Confirmez votre email</h2>
+					<p>Bonjour
+						{{ signedUrl is defined ? '' : '' }},</p>
+					<p>Merci de vous être inscrit sur Watch Luxe ! Cliquez sur le bouton ci-dessous pour confirmer votre adresse email :</p>
+					<div style="text-align: center; margin: 30px 0;">
+						<a href="{{ signedUrl }}" style="background: #c9a84c; color: #000; padding: 15px 30px;
+								                          text-decoration: none; border-radius: 4px; font-weight: bold;">
+							✅ Confirmer mon email
+						</a>
+					</div>
+					<p style="color: #999; font-size: 0.9rem;">
+						Ce lien est valable
+						<strong style="color: #c9a84c;">1 heure</strong>.
+					</p>
+				</div>
+			</div>
+		</body>
+	</html>
+{% endblock %}
+
+{% block body_text %}
+	Confirmez votre email Watch Luxe
+	
+	Cliquez sur ce lien pour confirmer votre email :
+	{{ signedUrl }}
+
+	Ce lien est valable 1 heure.
+{% endblock %}

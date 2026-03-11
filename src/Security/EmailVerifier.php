@@ -28,10 +28,17 @@ class EmailVerifier
         );
 
         $context = $email->getContext();
-        $context['signedUrl'] = $signatureComponents->getSignedUrl();
-        $context['expiresAtMessageKey'] = $signatureComponents->getExpirationMessageKey();
-        $context['expiresAtMessageData'] = $signatureComponents->getExpirationMessageData();
 
+        // Fix URL localhost → 127.0.0.1:8002
+        $signedUrl = str_replace(
+            'http://localhost',
+            'http://127.0.0.1:8002',
+            $signatureComponents->getSignedUrl()
+        );
+
+        $context['signedUrl']             = $signedUrl;
+        $context['expiresAtMessageKey']   = $signatureComponents->getExpirationMessageKey();
+        $context['expiresAtMessageData']  = $signatureComponents->getExpirationMessageData();
         $email->context($context);
 
         $this->mailer->send($email);

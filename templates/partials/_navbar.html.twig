@@ -1,0 +1,97 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+	<div class="container">
+		<a class="navbar-brand" href="{{ path('app_home') }}">⌚ WATCH LUXE</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarNav">
+			<ul class="navbar-nav me-auto">
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('product_index') }}">Catalogue</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('product_homme') }}">Homme</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('product_femme') }}">Femme</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('product_luxurious') }}">
+						<span class="badge-luxe">Luxurious</span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('product_promotion') }}">
+						<span class="badge-promo">Promotions</span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
+				</li>
+			</ul>
+			<ul class="navbar-nav">
+                {# Barre de recherche #}
+             
+                <form method="GET" action="{{ path('app_search') }}" class="d-flex align-items-center me-3">
+                    <input type="text" name="q" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="🔍 Rechercher..." style="width: 180px; border-radius: 4px 0 0 4px;">
+                    <button type="submit" class="btn btn-gold btn-sm" style="border-radius: 0 4px 4px 0;">→</button>
+                </form>
+
+                {# Panier #}
+                <li class="nav-item me-2 text-danger">
+                    <a class="nav-link" href="{{ path('cart_index') }}">
+                        🛒 Panier
+                        {% set cartCount = 0 %}
+                        {% if app.user %}
+                            {% for item in app.user.cart.items ?? [] %}
+                                {% set cartCount = cartCount + item.quantity %}
+                            {% endfor %}
+                        {% endif %}
+                      
+                        {% if cartItemCount is defined and cartItemCount > 0 %}
+                            <span style="background: #c9a84c; color: #000; border-radius: 50%;
+                                                    padding: 1px 7px; font-size: 0.75rem; font-weight: bold;">
+                                {{ cartItemCount }}
+                            </span>
+                        {% endif %}
+
+                    </a>
+                </li>
+
+				{# Compte #}
+				{% if app.user %}
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+							👤
+							{{ app.user.firstName }}
+						</a>
+						<ul class="dropdown-menu dropdown-menu-dark">
+							<li>
+								<a class="dropdown-item" href="{{ path('app_account') }}">Mon compte</a>
+							</li>
+							<li>
+								<a class="dropdown-item" href="{{ path('account_orders') }}">Mes commandes</a>
+							</li>
+							{% if is_granted('ROLE_ADMIN') %}
+								<li>
+									<a class="dropdown-item" href="{{ path('admin') }}">Administration</a>
+								</li>
+							{% endif %}
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a>
+							</li>
+						</ul>
+					</li>
+				{% else %}
+					<li class="nav-item me-2">
+						<a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link btn-gold px-3 rounded" href="{{ path('app_register') }}">S'inscrire</a>
+					</li>
+				{% endif %}
+			</ul>
+		</div>
+	</div>
+</nav>

@@ -1,0 +1,87 @@
+<footer class="mt-5 py-5">
+	<div class="container">
+		<div class="row g-4">
+
+			<div class="col-md-4">
+				<h5 style="color: #c9a84c; letter-spacing: 2px;">⌚ WATCH LUXE</h5>
+				<p style="color: #999;">
+					Votre boutique de montres de luxe. Découvrez notre collection exclusive de montres haut de gamme.
+				</p>
+			</div>
+
+			<div class="col-md-2">
+				<h6 style="color: #c9a84c;">COLLECTIONS</h6>
+				<ul class="list-unstyled">
+					<li>
+						<a href="{{ path('product_homme') }}" style="color: #999; text-decoration: none;">Homme</a>
+					</li>
+					<li>
+						<a href="{{ path('product_femme') }}" style="color: #999; text-decoration: none;">Femme</a>
+					</li>
+					<li>
+						<a href="{{ path('product_luxurious') }}" style="color: #999; text-decoration: none;">Luxurious</a>
+					</li>
+					<li>
+						<a href="{{ path('product_promotion') }}" style="color: #999; text-decoration: none;">Promotions</a>
+					</li>
+				</ul>
+			</div>
+
+			<div class="col-md-2">
+				<h6 style="color: #c9a84c;">MON COMPTE</h6>
+				<ul class="list-unstyled">
+					<li>
+						<a href="{{ path('app_login') }}" style="color: #999; text-decoration: none;">Connexion</a>
+					</li>
+					<li>
+						<a href="{{ path('app_register') }}" style="color: #999; text-decoration: none;">Inscription</a>
+					</li>
+					<li>
+						<a href="{{ path('app_account') }}" style="color: #999; text-decoration: none;">Mon compte</a>
+					</li>
+					<li>
+						<a href="{{ path('account_orders') }}" style="color: #999; text-decoration: none;">Mes commandes</a>
+					</li>
+				</ul>
+			</div>
+
+			<div class="col-md-4">
+				<h6 style="color: #c9a84c;">CONTACT</h6>
+				<ul class="list-unstyled" style="color: #999;">
+					<li>📍 123 Avenue des Champs-Élysées, Paris</li>
+					<li>📞 +33 1 23 45 67 89</li>
+					<li>📧 contact@watch-luxe.com</li>
+					<li class="mt-2">
+						<a href="{{ path('app_contact') }}" class="btn btn-gold btn-sm">
+							Nous contacter
+						</a>
+					</li>
+				</ul>
+			</div>
+
+		</div>
+		<hr style="border-color: #333;">
+      
+        <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="mb-0" style="color: #666;">
+                    ©
+                    {{ "now"|date("Y") }}
+                    Watch Luxe — Tous droits réservés
+                </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="{{ path('app_mentions_legales') }}" style="color: #666; text-decoration: none; margin: 0 10px;">
+                    Mentions légales
+                </a>
+                <a href="{{ path('app_conditions') }}" style="color: #666; text-decoration: none; margin: 0 10px;">
+                    Conditions d'utilisation
+                </a>
+                <a href="{{ path('app_about') }}" style="color: #666; text-decoration: none; margin: 0 10px;">
+                    À propos
+                </a>
+            </div>
+        </div>
+
+	</div>
+</footer>

@@ -48,7 +48,9 @@ class ProductController extends AbstractController
         ProductRepository $productRepo,
         PaginatorInterface $paginator
     ): Response {
-        $query = $productRepo->findByFilters(['gender' => 'homme']);
+        $filters = ['gender' => 'homme'];
+        $query   = $productRepo->findByFilters($filters);
+        // $query = $productRepo->findByFilters(['gender' => 'homme']);
 
         $products = $paginator->paginate(
             $query,
@@ -59,6 +61,7 @@ class ProductController extends AbstractController
         return $this->render('product/index.html.twig', [
             'products' => $products,
             'title'    => 'Collection Homme',
+            'filters' =>$filters,
         ]);
     }
 
@@ -68,8 +71,9 @@ class ProductController extends AbstractController
         ProductRepository $productRepo,
         PaginatorInterface $paginator
     ): Response {
-        $query = $productRepo->findByFilters(['gender' => 'femme']);
-
+        // $query = $productRepo->findByFilters(['gender' => 'femme']);
+        $filters =['gender' => 'femme'];
+        $query = $productRepo->findByFilters($filters);
         $products = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1),
@@ -79,6 +83,7 @@ class ProductController extends AbstractController
         return $this->render('product/index.html.twig', [
             'products' => $products,
             'title'    => 'Collection Femme',
+            'filters' => $filters,
         ]);
     }
 
@@ -88,6 +93,7 @@ class ProductController extends AbstractController
         ProductRepository $productRepo,
         PaginatorInterface $paginator
     ): Response {
+        $filters = ['promotion' => true];
         $query = $productRepo->findPromotions();
 
         $products = $paginator->paginate(
@@ -99,6 +105,7 @@ class ProductController extends AbstractController
         return $this->render('product/index.html.twig', [
             'products' => $products,
             'title'    => 'Promotions',
+            'filters' => $filters,
         ]);
     }
 
@@ -108,6 +115,7 @@ class ProductController extends AbstractController
         ProductRepository $productRepo,
         PaginatorInterface $paginator
     ): Response {
+        $filters = ['luxurious' => true];
         $query = $productRepo->findLuxurious();
 
         $products = $paginator->paginate(
@@ -119,6 +127,7 @@ class ProductController extends AbstractController
         return $this->render('product/index.html.twig', [
             'products' => $products,
             'title'    => 'Collection Luxurious',
+            'filters' => $filters,
         ]);
     }
 

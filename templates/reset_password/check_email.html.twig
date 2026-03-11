@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Email envoyé — Watch Luxe
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5" style="max-width: 500px;">
+		<div class="card" style="border-color: #c9a84c;">
+			<div class="card-header text-center" style="background: #000; border-bottom: 1px solid #c9a84c;">
+				<h3 style="color: #c9a84c; letter-spacing: 2px;">📧 EMAIL ENVOYÉ</h3>
+			</div>
+			<div class="card-body p-4 text-center">
+				<div style="font-size: 4rem;">📧</div>
+				<h4 class="mt-3">Vérifiez votre boîte mail !</h4>
+				<p style="color: #ccc;">
+					Un email avec un lien de réinitialisation a été envoyé.
+					                Le lien est valable
+					<strong style="color: #c9a84c;">1 heure</strong>.
+				</p>
+				<a href="{{ path('app_login') }}" class="btn btn-gold mt-3">
+					Retour à la connexion
+				</a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -23,8 +23,8 @@ class Order
     #[ORM\Column(length: 50)]
     private ?string $status = null;
 
-    #[ORM\Column]
-    private ?int $stripeSessionId = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $stripeSessionId = null;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $paidAt = null;
@@ -76,12 +76,12 @@ class Order
         return $this;
     }
 
-    public function getStripeSessionId(): ?int
+    public function getStripeSessionId(): ?string
     {
         return $this->stripeSessionId;
     }
 
-    public function setStripeSessionId(int $stripeSessionId): static
+    public function setStripeSessionId(string $stripeSessionId): static
     {
         $this->stripeSessionId = $stripeSessionId;
 

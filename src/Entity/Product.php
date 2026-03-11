@@ -82,7 +82,7 @@ class Product
     /**
      * @var Collection<int, ProductImage>
      */
-    #[ORM\OneToMany(targetEntity: ProductImage::class, mappedBy: 'product', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: ProductImage::class, mappedBy: 'product', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $images;
 
     public function __construct()
@@ -103,7 +103,9 @@ class Product
     public function setName(string $name): static
     {
         $this->name = $name;
-
+        // if (empty($this->slug)) {
+        //     $this->slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $name)));
+        // }
         return $this;
     }
 
@@ -364,7 +366,7 @@ class Product
 
         return $this;
     }
-
+    
     public function removeImage(ProductImage $image): static
     {
         if ($this->images->removeElement($image)) {
@@ -375,5 +377,20 @@ class Product
         }
 
         return $this;
+    }
+    public function __toString(): string
+    {
+        return $this->name;
+    }
+
+    public function getDiscountPercentage(): ?int
+    {
+        if (!$this->discountPrice || !$this->price) return null;
+        return (int)(($this->price - $this->discountPrice) / $this->price * 100);
+    }
+
+    public function getFinalPrice(): float
+    {
+        return $this->discountPrice ?? $this->price;
     }
 }

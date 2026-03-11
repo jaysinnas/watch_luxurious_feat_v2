@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact — Watch Luxe
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5" style="max-width: 700px;">
+		<h1 style="color: #c9a84c; letter-spacing: 2px;">📧 CONTACTEZ-NOUS</h1>
+		<hr style="border-color: #c9a84c;">
+
+		{% if success %}
+			<div class="alert" style="background: #1a3a1a; border: 1px solid #c9a84c; color: #fff;">
+				✅ Votre message a bien été envoyé ! Nous vous répondrons dans les plus brefs délais.
+			</div>
+		{% endif %}
+
+		{% if error %}
+			<div class="alert alert-danger">❌
+				{{ error }}</div>
+		{% endif %}
+
+		<div
+			class="row g-5">
+
+			{# Formulaire #}
+			<div class="col-md-7">
+				<div class="card" style="border-color: #c9a84c;">
+					<div class="card-body p-4">
+						<form method="POST">
+							<div class="mb-3">
+								<label style="color: #c9a84c;">Nom complet</label>
+								<input type="text" name="name" class="form-control bg-dark text-white border-secondary" placeholder="Votre nom" required>
+							</div>
+							<div class="mb-3">
+								<label style="color: #c9a84c;">Email</label>
+								<input type="email" name="email" class="form-control bg-dark text-white border-secondary" placeholder="votre@email.com" required>
+							</div>
+							<div class="mb-3">
+								<label style="color: #c9a84c;">Sujet</label>
+								<select name="subject" class="form-select bg-dark text-white border-secondary">
+									<option value="Question sur une montre">❓ Question sur une montre</option>
+									<option value="Suivi de commande">📦 Suivi de commande</option>
+									<option value="Retour / Remboursement">↩️ Retour / Remboursement</option>
+									<option value="Partenariat">🤝 Partenariat</option>
+									<option value="Autre">💬 Autre</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label style="color: #c9a84c;">Message</label>
+								<textarea name="message" rows="5" class="form-control bg-dark text-white border-secondary" placeholder="Votre message..." required></textarea>
+							</div>
+							<button type="submit" class="btn btn-gold w-100 btn-lg">
+								📧 Envoyer le message
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			{# Informations contact #}
+			<div class="col-md-5">
+				<div class="card h-100" style="border-color: #333;">
+					<div class="card-body p-4">
+						<h5 style="color: #c9a84c;">⌚ Watch Luxe</h5>
+						<hr style="border-color: #333;">
+
+						<div class="mb-4">
+							<p style="color: #c9a84c; font-size: 0.8rem; margin: 0;">📍 ADRESSE</p>
+							<p class="mt-1">123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+						</div>
+
+						<div class="mb-4">
+							<p style="color: #c9a84c; font-size: 0.8rem; margin: 0;">📞 TÉLÉPHONE</p>
+							<p class="mt-1">+33 1 23 45 67 89</p>
+						</div>
+
+						<div class="mb-4">
+							<p style="color: #c9a84c; font-size: 0.8rem; margin: 0;">📧 EMAIL</p>
+							<p class="mt-1">contact@watch-luxe.com</p>
+						</div>
+
+						<div class="mb-4">
+							<p style="color: #c9a84c; font-size: 0.8rem; margin: 0;">🕐 HORAIRES</p>
+							<p class="mt-1">
+								Lundi — Vendredi : 9h — 18h<br>
+								Samedi : 10h — 17h<br>
+								Dimanche : Fermé
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+{% endblock %}

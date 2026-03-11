@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mot de passe — Watch Luxe
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5" style="max-width: 500px;">
+		<div class="card" style="border-color: #c9a84c;">
+			<div class="card-header text-center" style="background: #000; border-bottom: 1px solid #c9a84c;">
+				<h3 style="color: #c9a84c; letter-spacing: 2px;">🔑 NOUVEAU MOT DE PASSE</h3>
+			</div>
+			<div class="card-body p-4">
+				{{ form_start(resetForm) }}
+				<div class="mb-3">
+					{{ form_label(resetForm.plainPassword.first, 'Nouveau mot de passe', {'label_attr': {'style': 'color: #c9a84c;'}}) }}
+					{{ form_widget(resetForm.plainPassword.first, {'attr': {'class': 'form-control bg-dark text-white border-secondary'}}) }}
+				</div>
+				<div class="mb-3">
+					{{ form_label(resetForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'style': 'color: #c9a84c;'}}) }}
+					{{ form_widget(resetForm.plainPassword.second, {'attr': {'class': 'form-control bg-dark text-white border-secondary'}}) }}
+					{{ form_errors(resetForm.plainPassword) }}
+				</div>
+				<button type="submit" class="btn btn-gold w-100 btn-lg">
+					Réinitialiser mon mot de passe
+				</button>
+				{{ form_end(resetForm) }}
+			</div>
+		</div>
+	</div>
+{% endblock %}

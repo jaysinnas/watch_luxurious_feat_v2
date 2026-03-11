@@ -14,6 +14,7 @@ class CartController extends AbstractController
 {
     public function __construct(private CartService $cartService) {}
 
+
     #[Route('', name: 'cart_index')]
     public function index(): Response
     {

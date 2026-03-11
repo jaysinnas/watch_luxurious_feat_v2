@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À Propos — Watch Luxe
+{% endblock %}
+
+{% block body %}
+	<div
+		class="container mt-5">
+
+		{# Hero #}
+		<div class="text-center mb-5">
+			<h1 style="color: #c9a84c; letter-spacing: 4px; font-size: 3rem;">⌚ WATCH LUXE</h1>
+			<p style="color: #999; font-size: 1.2rem; letter-spacing: 2px;">L'EXCELLENCE HORLOGÈRE DEPUIS 2024</p>
+			<hr style="border-color: #c9a84c; width: 100px; margin: 0 auto;">
+		</div>
+
+		<div class="row g-5 mb-5">
+			<div class="col-md-6">
+				<div class="card p-4 h-100">
+					<h4 style="color: #c9a84c;">🏆 Notre Histoire</h4>
+					<p style="color: #ccc;">
+						Watch Luxe est née d'une passion pour l'horlogerie de luxe. 
+						                    Fondée en 2024, notre boutique propose une sélection exclusive 
+						                    des plus grandes maisons horlogères mondiales.
+					</p>
+					<p style="color: #ccc;">
+						Nous croyons que chaque montre raconte une histoire, 
+						                    symbolise un moment de vie et transcende le temps.
+					</p>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card p-4 h-100">
+					<h4 style="color: #c9a84c;">💎 Notre Mission</h4>
+					<p style="color: #ccc;">
+						Notre mission est de rendre l'horlogerie de luxe accessible 
+						                    tout en préservant l'excellence et l'authenticité qui caractérisent 
+						                    ces pièces d'exception.
+					</p>
+					<p style="color: #ccc;">
+						Chaque montre vendue est certifiée authentique et accompagnée 
+						                    de sa garantie constructeur.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		{# Chiffres clés #}
+		<div class="row g-4 text-center mb-5">
+			<div class="col-md-3">
+				<div class="card p-4">
+					<div style="font-size: 3rem; color: #c9a84c;">500+</div>
+					<p class="mt-2">Montres en stock</p>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="card p-4">
+					<div style="font-size: 3rem; color: #c9a84c;">50+</div>
+					<p class="mt-2">Marques partenaires</p>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="card p-4">
+					<div style="font-size: 3rem; color: #c9a84c;">10K+</div>
+					<p class="mt-2">Clients satisfaits</p>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="card p-4">
+					<div style="font-size: 3rem; color: #c9a84c;">2 ans</div>
+					<p class="mt-2">Garantie constructeur</p>
+				</div>
+			</div>
+		</div>
+
+		{# CTA #}
+		<div class="text-center mb-5">
+			<h3 style="color: #c9a84c;">Prêt à trouver votre montre idéale ?</h3>
+			<a href="{{ path('product_index') }}" class="btn btn-gold btn-lg mt-3 me-3">
+				Découvrir le catalogue
+			</a>
+			<a href="{{ path('app_contact') }}" class="btn btn-outline-gold btn-lg mt-3">
+				Nous contacter
+			</a>
+		</div>
+
+	</div>
+{% endblock %}

@@ -23,11 +23,11 @@
 							<label style="color: #c9a84c; font-size: 0.8rem;">GENRE</label>
 							<select name="gender" class="form-select bg-dark text-white border-secondary">
 								<option value="">Tous</option>
-								<option value="homme" {{ filters.gender == 'homme' ? 'selected' : '' }}>Homme</option>
-								<option value="femme" {{ filters.gender == 'femme' ? 'selected' : '' }}>Femme</option>
-								<option value="mixte" {{ filters.gender == 'mixte' ? 'selected' : '' }}>Mixte</option>
+								<option value="homme" {{ (filters.gender ?? '') == 'homme' ? 'selected' : '' }}>Homme</option>
+								<option value="femme" {{ (filters.gender ?? '') == 'femme' ? 'selected' : '' }}>Femme</option>
+								<option value="mixte" {{ (filters.gender ?? '') == 'mixte' ? 'selected' : '' }}>Mixte</option>
 							</select>
-						</div>
+						</div> 
 						<div class="col-md-2">
 							<label style="color: #c9a84c; font-size: 0.8rem;">PRIX MIN (€)</label>
 							<input type="number" name="price_min" value="{{ filters.price_min ?? '' }}" class="form-control bg-dark text-white border-secondary" placeholder="0">
@@ -39,16 +39,16 @@
 						<div class="col-md-2">
 							<label style="color: #c9a84c; font-size: 0.8rem;">TRIER PAR</label>
 							<select name="sort" class="form-select bg-dark text-white border-secondary">
-								<option value="createdAt" {{ filters.sort == 'createdAt' ? 'selected' : '' }}>Nouveautés</option>
-								<option value="price" {{ filters.sort == 'price' ? 'selected' : '' }}>Prix</option>
-								<option value="name" {{ filters.sort == 'name' ? 'selected' : '' }}>Nom</option>
+								<option value="createdAt" {{ (filters.sort ?? 'createdAt') == 'createdAt' ? 'selected' : '' }}>Nouveautés</option>
+								<option value="price" {{ (filters.sort ?? 'prce') == 'price' ? 'selected' : '' }}>Prix</option>
+								<option value="name" {{ (filters.sort ?? 'name') == 'name' ? 'selected' : '' }}>Nom</option>
 							</select>
 						</div>
 						<div class="col-md-2">
 							<label style="color: #c9a84c; font-size: 0.8rem;">ORDRE</label>
 							<select name="order" class="form-select bg-dark text-white border-secondary">
-								<option value="DESC" {{ filters.order == 'DESC' ? 'selected' : '' }}>Décroissant</option>
-								<option value="ASC" {{ filters.order == 'ASC' ? 'selected' : '' }}>Croissant</option>
+								<option value="DESC" {{ (filters.order ?? 'DESC') == 'DESC' ? 'selected' : '' }}>Décroissant</option>
+								<option value="ASC" {{ (filters.order ?? '') == 'ASC' ? 'selected' : '' }}>Croissant</option>
 							</select>
 						</div>
 						<div class="col-md-2">

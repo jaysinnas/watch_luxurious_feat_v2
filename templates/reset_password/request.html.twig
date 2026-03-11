@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublié — Watch Luxe
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5" style="max-width: 500px;">
+		<div class="card" style="border-color: #c9a84c;">
+			<div class="card-header text-center" style="background: #000; border-bottom: 1px solid #c9a84c;">
+				<h3 style="color: #c9a84c; letter-spacing: 2px;">🔑 MOT DE PASSE OUBLIÉ</h3>
+			</div>
+			<div class="card-body p-4">
+				<p style="color: #ccc;">
+					Entrez votre email et nous vous enverrons un lien pour réinitialiser votre mot de passe.
+				</p>
+
+				{{ form_start(requestForm) }}
+				<div class="mb-3">
+					{{ form_label(requestForm.email, 'Email', {'label_attr': {'style': 'color: #c9a84c;'}}) }}
+					{{ form_widget(requestForm.email, {'attr': {'class': 'form-control bg-dark text-white border-secondary'}}) }}
+					{{ form_errors(requestForm.email) }}
+				</div>
+				<button type="submit" class="btn btn-gold w-100 btn-lg">
+					Envoyer le lien de réinitialisation
+				</button>
+				{{ form_end(requestForm) }}
+
+				<hr style="border-color: #333;">
+				<div class="text-center">
+					<a href="{{ path('app_login') }}" style="color: #c9a84c;">
+						← Retour à la connexion
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

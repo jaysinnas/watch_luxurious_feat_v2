@@ -15,8 +15,8 @@ class Cart
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $sessionId = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $sessionId = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -33,22 +33,21 @@ class Cart
     public function __construct()
     {
         $this->items = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
     {
         return $this->id;
     }
-
-    public function getSessionId(): ?int
+    public function getSessionId(): ?string
     {
         return $this->sessionId;
     }
 
-    public function setSessionId(?int $sessionId): static
+    public function setSessionId(?string $sessionId): static
     {
         $this->sessionId = $sessionId;
-
         return $this;
     }
 

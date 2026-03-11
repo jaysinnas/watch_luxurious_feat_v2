@@ -52,7 +52,8 @@ class RegistrationController extends AbstractController
 
             // do anything else you need here, like send an email
 
-            return $security->login($user, LoginFormAuthenticator::class, 'main');
+            $this->addFlash('success', '🎉 Inscription réussie ! Vérifiez votre email pour confirmer votre compte.');
+            return $this->redirectToRoute('app_home');
         }
 
         return $this->render('registration/register.html.twig', [
@@ -77,8 +78,7 @@ class RegistrationController extends AbstractController
         }
 
         // @TODO Change the redirect on success and handle or remove the flash message in your templates
-        $this->addFlash('success', 'Your email address has been verified.');
-
-        return $this->redirectToRoute('app_register');
+        $this->addFlash('success', '✅ Votre email a été confirmé ! Bienvenue sur Watch Luxe !');
+        return $this->redirectToRoute('app_home');
     }
 }

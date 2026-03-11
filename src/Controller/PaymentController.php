@@ -85,10 +85,19 @@ class PaymentController extends AbstractController
         if ($order && $order->getStatus() !== 'paid') {
             $order->setStatus('paid');
             $order->setPaidAt(new \DateTimeImmutable());
+
+            // Décrémenter le stock
+            foreach ($order->getOrderItems() as $item) {
+                $product  = $item->getProduct();
+                $newStock = $product->getStock() - $item->getQuantity();
+                $product->setStock(max(0, $newStock)); // jamais négatif
+            }
+
             $this->em->flush();
             $this->mailerService->sendOrderConfirmation($order);
         }
     }
+
 
     private function handlePaymentFailed(\Stripe\Checkout\Session $session): void
     {

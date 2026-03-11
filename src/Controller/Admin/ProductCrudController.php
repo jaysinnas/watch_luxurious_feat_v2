@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
@@ -16,6 +17,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\BooleanFilter;
+
 
 class ProductCrudController extends AbstractCrudController
 {
@@ -61,8 +63,11 @@ class ProductCrudController extends AbstractCrudController
         yield IntegerField::new('waterResistance', 'Étanchéité (m)')->hideOnIndex();
         yield TextField::new('reference', 'Référence')->hideOnIndex();
         yield TextareaField::new('description', 'Description')->hideOnIndex();
-        yield DateTimeField::new('createdAt', 'Créé le')
-            ->hideOnForm();
+        yield CollectionField::new('images', 'Photos')
+            ->hideOnIndex()
+            ->setEntryType(\App\Form\ProductImageType::class)
+            ->setFormTypeOption('by_reference', false);
+        yield DateTimeField::new('createdAt', 'Créé le')->hideOnForm();
     }
 
     public function configureFilters(Filters $filters): Filters

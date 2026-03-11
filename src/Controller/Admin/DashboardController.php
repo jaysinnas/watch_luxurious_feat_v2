@@ -50,28 +50,16 @@ class DashboardController extends AbstractDashboardController
             ->renderContentMaximized();
     }
 
-    // public function configureMenuItems(): iterable
-    // {
-    //     yield MenuItem::linkToDashboard('📊 Dashboard', 'fa fa-home');
-    //     yield MenuItem::section('Catalogue');
-    //     yield MenuItem::linkToRoute('⌚ Produits',    'fa fa-box',           ProductCrudController::class);
-    //     yield MenuItem::linkToRoute('📂 Catégories', 'fa fa-folder',        CategoryCrudController::class);
-    //     yield MenuItem::section('Ventes');
-    //     yield MenuItem::linkToRoute('📦 Commandes',  'fa fa-shopping-cart', OrderCrudController::class);
-    //     yield MenuItem::linkToRoute('👥 Clients',    'fa fa-users',         UserCrudController::class);
-    //     yield MenuItem::section('Outils');
-    //     yield MenuItem::linkToUrl('🌐 Voir la boutique', 'fa fa-eye', '/');
-    //     yield MenuItem::linkToLogout('🚪 Déconnexion',   'fa fa-sign-out');
-    // }
+
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('📊 Dashboard', 'fa fa-home');
         yield MenuItem::section('Catalogue');
-        yield MenuItem::linkToCrud('⌚ Produits',    'fa fa-box',           Product::class);
-        yield MenuItem::linkToCrud('📂 Catégories', 'fa fa-folder',        Category::class);
+        yield MenuItem::linkToRoute('⌚ Produits',    'fa fa-box',           'admin_product_index');
+        yield MenuItem::linkToRoute('📂 Catégories', 'fa fa-folder',        'admin_category_index');
         yield MenuItem::section('Ventes');
-        yield MenuItem::linkToCrud('📦 Commandes',  'fa fa-shopping-cart', Order::class);
-        yield MenuItem::linkToCrud('👥 Clients',    'fa fa-users',         User::class);
+        yield MenuItem::linkToRoute('📦 Commandes',  'fa fa-shopping-cart', 'admin_order_index');
+        yield MenuItem::linkToRoute('👥 Clients',    'fa fa-users',         'admin_user_index');
         yield MenuItem::section('Outils');
         yield MenuItem::linkToUrl('🌐 Voir la boutique', 'fa fa-eye', '/');
         yield MenuItem::linkToLogout('🚪 Déconnexion',   'fa fa-sign-out');

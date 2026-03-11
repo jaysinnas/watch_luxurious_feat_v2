@@ -1,23 +1,66 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Inscription — Watch Luxe
+{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('verify_email_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
+	<div class="container mt-5" style="max-width: 500px;">
+		<div class="card" style="border-color: #c9a84c;">
+			<div class="card-header text-center" style="background: #000; border-bottom: 1px solid #c9a84c;">
+				<h3 style="color: #c9a84c; letter-spacing: 2px;">✨ CRÉER UN COMPTE</h3>
+			</div>
+			<div class="card-body p-4">
+				{{ form_start(registrationForm) }}
 
-    <h1>Register</h1>
+				<div class="mb-3">
+					{{ form_label(registrationForm.firstName) }}
+					{{ form_widget(registrationForm.firstName) }}
+					{{ form_errors(registrationForm.firstName) }}
+				</div>
 
-    {{ form_errors(registrationForm) }}
+				<div class="mb-3">
+					{{ form_label(registrationForm.lastName) }}
+					{{ form_widget(registrationForm.lastName) }}
+					{{ form_errors(registrationForm.lastName) }}
+				</div>
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+				<div class="mb-3">
+					{{ form_label(registrationForm.email) }}
+					{{ form_widget(registrationForm.email) }}
+					{{ form_errors(registrationForm.email) }}
+				</div>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+				<div class="mb-3">
+					{{ form_label(registrationForm.plainPassword.first) }}
+					{{ form_widget(registrationForm.plainPassword.first) }}
+					{{ form_errors(registrationForm.plainPassword.first) }}
+				</div>
+
+				<div class="mb-3">
+					{{ form_label(registrationForm.plainPassword.second) }}
+					{{ form_widget(registrationForm.plainPassword.second) }}
+					{{ form_errors(registrationForm.plainPassword.second) }}
+				</div>
+
+				<div class="mb-3 form-check">
+					{{ form_widget(registrationForm.agreeTerms) }}
+					{{ form_label(registrationForm.agreeTerms) }}
+					{{ form_errors(registrationForm.agreeTerms) }}
+				</div>
+
+				<button type="submit" class="btn btn-gold w-100 btn-lg">
+					Créer mon compte
+				</button>
+
+				{{ form_end(registrationForm) }}
+
+				<hr style="border-color: #333;">
+				<div class="text-center">
+					<a href="{{ path('app_login') }}" style="color: #c9a84c;">
+						Déjà un compte ? Se connecter
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
 {% endblock %}

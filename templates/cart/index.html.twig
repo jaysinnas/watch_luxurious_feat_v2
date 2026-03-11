@@ -44,12 +44,15 @@
 											€</span>
 									</div>
 									<div class="col-md-2">
-										<form method="post" action="{{ path('cart_update', {id: item.product.id}) }}">
+										<form method="post" action="{{ path('cart_update', {id: item.product.id}) }}" id="form-{{ item.product.id }}">
 											<div class="input-group input-group-sm">
-												<input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control bg-dark text-white border-secondary">
-												<button type="submit" class="btn btn-outline-gold btn-sm">↺</button>
+												<button type="button" onclick="changeQty({{ item.product.id }}, -1)" class="btn btn-outline-gold btn-sm">−</button>
+												<input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control bg-dark text-white border-secondary text-center" id="qty-{{ item.product.id }}">
+												<button type="button" onclick="changeQty({{ item.product.id }}, 1)" class="btn btn-outline-gold btn-sm">+</button>
+												<button type="submit" class="btn btn-gold btn-sm">↺</button>
 											</div>
 										</form>
+
 									</div>
 									<div class="col-md-1 text-center">
 										<span class="price" style="font-size: 1rem;">
@@ -118,4 +121,20 @@
 			</div>
 		{% endif %}
 	</div>
+
+		{% block javascripts %}
+			<script>
+				function changeQty(id, delta) {
+		const input = document.getElementById('qty-' + id);
+		const newVal = parseInt(input.value) + delta;
+		if (newVal >= 1) {
+		input.value = newVal;
+		document.getElementById('form-' + id).submit();
+		}
+		}
+			</script>
+		{% endblock %}
+
+
+
 {% endblock %}
