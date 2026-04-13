@@ -1,25 +1,48 @@
-
 services:
-###> doctrine/doctrine-bundle ###
   database:
-    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    image: mysql:8.0.32
+    container_name: symfony_db
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-app}
-      # You should definitely change the password in production
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
-      POSTGRES_USER: ${POSTGRES_USER:-app}
-    healthcheck:
-      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
-      timeout: 5s
-      retries: 5
-      start_period: 60s
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: watch_luxe
+    ports:
+      - "3306:3306"
     volumes:
-      - database_data:/var/lib/postgresql/data:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      # - ./docker/db/data:/var/lib/postgresql/data:rw
-###< doctrine/doctrine-bundle ###
+      - database_data:/var/lib/mysql
+    networks:
+      - symfony_network
+
+  php:
+    build: .
+    container_name: symfony_php
+    environment:
+      MAILER_DSN: "smtp://14fbab800ac0c7:ea5a97002ea4d0@sandbox.smtp.mailtrap.io:2525"
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      # - ./public/uploads:/var/www/html/public/uploads
+    networks:
+      - symfony_network
+    depends_on:
+      - database
+
+  nginx:
+    image: nginx:alpine
+    container_name: symfony_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      # - ./public/uploads:/var/www/html/public/uploads
+    depends_on:
+      - php
+    networks:
+      - symfony_network
 
 volumes:
-###> doctrine/doctrine-bundle ###
   database_data:
-###< doctrine/doctrine-bundle ###
+
+networks:
+  symfony_network:
+    driver: bridge

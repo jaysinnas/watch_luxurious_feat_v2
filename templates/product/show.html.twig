@@ -19,18 +19,22 @@
 			</ol>
 		</nav>
 
-		<div
-			class="row g-5">
-
-			{# Images #}
+		<div class="row g-5">
+		{# Images #}
 			<div class="col-md-6">
 				{% if product.images is not empty %}
-					<img src="/uploads/products/{{ product.images.first.filename }}" class="img-fluid rounded w-100" style="height: 500px; object-fit: cover; border: 1px solid #c9a84c;" alt="{{ product.name }}">
+					<img src="{{ asset('uploads/products/' ~ product.images.first.filename) }}"
+					     class="img-fluid rounded w-100"
+						 style="object-fit: cover; border: 1px solid #c9a84c;"
+						 alt="{{ product.name }}">
 					{% if product.images|length > 1 %}
 						<div class="row mt-3 g-2">
 							{% for image in product.images %}
 								<div class="col-3">
-									<img src="/uploads/products/{{ image.filename }}" class="img-fluid rounded" style="height: 80px; object-fit: cover; border: 1px solid #333; cursor: pointer;" alt="{{ product.name }}">
+									<img src="{{ asset('uploads/products/' ~ image.filename) }}"
+										 class="img-fluid rounded" 
+										 style="height: 80px; object-fit: cover; border: 1px solid #333; cursor: pointer;" 
+										 alt="{{ product.name }}">
 								</div>
 							{% endfor %}
 						</div>

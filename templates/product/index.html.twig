@@ -72,14 +72,20 @@
 					<div class="col-md-3">
 						<div class="card h-100">
 							<div class="position-relative">
-								{% if product.images is not empty %}
-									<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
-								{% else %}
-									<div style="height: 220px; background: #333; display: flex;
-											                                        align-items: center; justify-content: center;">
-										<span style="font-size: 4rem;">⌚</span>
-									</div>
-								{% endif %}
+							{% if product.images is not empty and product.images.first %}
+								<img src="{{ asset('uploads/products/' ~ product.images.first.filename) }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+							{% else %}
+								<div style="height: 220px; background: #333; display: flex;
+														align-items: center; justify-content: center;">
+									<span style="font-size: 4rem;">⌚</span>
+								</div>
+							{% endif %}
+
+
+
+
+
+
 								{% if product.isLuxurious %}
 									<span class="position-absolute top-0 start-0 m-2 badge-luxe">👑</span>
 								{% endif %}

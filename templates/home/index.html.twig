@@ -77,7 +77,10 @@
 						<div class="card h-100">
 							<div class="position-relative">
 								{% if product.images is not empty %}
-									<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+									<img src="{{ asset('uploads/products/' ~ product.images.first.filename) }}"
+										 class="card-img-top" 
+										 style="height: 220px; object-fit: cover;" 
+										 alt="{{ product.name }}">
 								{% else %}
 									<div style="height: 220px; background: #333; display: flex; align-items: center; justify-content: center;">
 										<span style="font-size: 4rem;">⌚</span>
@@ -118,7 +121,7 @@
 				<div class="col-md-3">
 					<div class="card h-100">
 						{% if product.images is not empty %}
-							<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+							<img src="{{ asset('/uploads/products/' ~ product.images.first.filename) }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
 						{% else %}
 							<div style="height: 220px; background: #333; display: flex; align-items: center; justify-content: center;">
 								<span style="font-size: 4rem;">⌚</span>
@@ -155,7 +158,7 @@
 						<div class="col-md-3">
 							<div class="card h-100" style="border-color: #c9a84c;">
 								{% if product.images is not empty %}
-									<img src="/uploads/products/{{ product.images.first.filename }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
+									<img src="{{ asset('uploads/products/' ~ product.images.first.filename) }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ product.name }}">
 								{% else %}
 									<div style="height: 220px; background: #222; display: flex; align-items: center; justify-content: center;">
 										<span style="font-size: 4rem;">👑</span>

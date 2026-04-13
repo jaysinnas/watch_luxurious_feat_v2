@@ -23,15 +23,22 @@ class CartService
         $user = $this->getUser();
 
         if ($user) {
-            $cart = $this->em->getRepository(Cart::class)->findOneBy(['user' => $user]);
+            $cart = $this->em->getRepository(Cart::class)
+                ->findOneBy(['user' => $user]);
         } else {
-            $sessionId = $this->getSessionId();
-            $cart = $this->em->getRepository(Cart::class)->findOneBy(['sessionId' => $sessionId]);
+            $cart = $this->em->getRepository(Cart::class)
+                ->findOneBy(['sessionId' => $this->getSessionId()]);
         }
 
         if (!$cart) {
             $cart = new Cart();
-            $user ? $cart->setUser($user) : $cart->setSessionId($this->getSessionId());
+
+            if ($user) {
+                $cart->setUser($user);
+            } else {
+                $cart->setSessionId($this->getSessionId());
+            }
+
             $this->em->persist($cart);
             $this->em->flush();
         }
@@ -41,16 +48,19 @@ class CartService
 
     public function addProduct(Product $product, int $quantity = 1): void
     {
-        $cart     = $this->getCart();
+        $cart = $this->getCart();
+
         $cartItem = $this->findCartItem($cart, $product);
 
         if ($cartItem) {
             $cartItem->setQuantity($cartItem->getQuantity() + $quantity);
         } else {
             $cartItem = new CartItem();
-            $cartItem->setCart($cart);
+            // $cartItem->setCart($cart);
+            $cart->addItem($cartItem);
             $cartItem->setProduct($product);
             $cartItem->setQuantity($quantity);
+
             $this->em->persist($cartItem);
         }
 
@@ -59,10 +69,16 @@ class CartService
 
     public function removeProduct(Product $product): void
     {
-        $cart     = $this->getCart();
+        $cart = $this->getCart();
+
         $cartItem = $this->findCartItem($cart, $product);
 
+        // if ($cartItem) {
+        //     $this->em->remove($cartItem);
+        //     $this->em->flush();
+        // }
         if ($cartItem) {
+            $cartItem->getCart()->removeItem($cartItem);
             $this->em->remove($cartItem);
             $this->em->flush();
         }
@@ -70,45 +86,72 @@ class CartService
 
     public function updateQuantity(Product $product, int $quantity): void
     {
-        $cart     = $this->getCart();
+        $cart = $this->getCart();
+
         $cartItem = $this->findCartItem($cart, $product);
 
-        if ($cartItem) {
-            if ($quantity <= 0) {
-                $this->em->remove($cartItem);
-            } else {
-                $cartItem->setQuantity($quantity);
-            }
-            $this->em->flush();
+        if (!$cartItem) {
+            return;
         }
+
+        if ($quantity <= 0) {
+            $this->em->remove($cartItem);
+        } else {
+            $cartItem->setQuantity($quantity);
+        }
+
+        $this->em->flush();
     }
 
     public function clearCart(): void
     {
         $cart = $this->getCart();
+
         foreach ($cart->getItems() as $item) {
             $this->em->remove($item);
         }
+
         $this->em->flush();
     }
 
     public function mergeSessionCartToUser(User $user): void
     {
-        $sessionId   = $this->getSessionId();
-        $sessionCart = $this->em->getRepository(Cart::class)->findOneBy(['sessionId' => $sessionId]);
-        $userCart    = $this->em->getRepository(Cart::class)->findOneBy(['user' => $user]);
+        $sessionId = $this->getSessionId();
 
-        if (!$sessionCart) return;
+        $sessionCart = $this->em->getRepository(Cart::class)
+            ->findOneBy(['sessionId' => $sessionId]);
+
+        $userCart = $this->em->getRepository(Cart::class)
+            ->findOneBy(['user' => $user]);
+
+        if (!$sessionCart) {
+            return;
+        }
 
         if (!$userCart) {
             $sessionCart->setUser($user);
             $sessionCart->setSessionId(null);
+
             $this->em->flush();
             return;
         }
 
         foreach ($sessionCart->getItems() as $item) {
-            $this->addProduct($item->getProduct(), $item->getQuantity());
+            $existingItem = $this->findCartItem($userCart, $item->getProduct());
+
+            if ($existingItem) {
+                $existingItem->setQuantity(
+                    $existingItem->getQuantity() + $item->getQuantity()
+                );
+            } else {
+                $newItem = new CartItem();
+                $newItem->setCart($userCart);
+                $newItem->setProduct($item->getProduct());
+                $newItem->setQuantity($item->getQuantity());
+
+                $this->em->persist($newItem);
+            }
+
             $this->em->remove($item);
         }
 
@@ -123,22 +166,34 @@ class CartService
                 return $item;
             }
         }
+
         return null;
     }
 
     private function getUser(): ?User
     {
         $token = $this->tokenStorage->getToken();
-        $user  = $token?->getUser();
+
+        $user = $token?->getUser();
+
         return $user instanceof User ? $user : null;
     }
 
     private function getSessionId(): string
     {
-        $session = $this->requestStack->getSession();
+        $request = $this->requestStack->getCurrentRequest();
+
+        if (!$request || !$request->hasSession()) {
+            // fallback safe (évite crash PHPUnit / CLI)
+            return 'anonymous_cart';
+        }
+
+        $session = $request->getSession();
+
         if (!$session->has('cart_session_id')) {
             $session->set('cart_session_id', uniqid('cart_', true));
         }
-        return $session->get('cart_session_id');
+
+        return (string) $session->get('cart_session_id');
     }
 }

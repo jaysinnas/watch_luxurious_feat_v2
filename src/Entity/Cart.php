@@ -32,13 +32,15 @@ class Cart
 
     public function __construct()
     {
-        $this->items = new ArrayCollection();
+        // $this->items = new ArrayCollection();
+        $this->items = new \Doctrine\Common\Collections\ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
     {
         return $this->id;
+
     }
     public function getSessionId(): ?string
     {
@@ -85,11 +87,15 @@ class Cart
 
     public function addItem(CartItem $item): static
     {
+        // if (!$this->items->contains($item)) {
+        //     $this->items->add($item);
+        //     $item->setCart($this);
+        // }
         if (!$this->items->contains($item)) {
-            $this->items->add($item);
+            $this->items[] = $item;
             $item->setCart($this);
         }
-
+        
         return $this;
     }
 

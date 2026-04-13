@@ -1,0 +1,15 @@
+/vendor/
+/node_modules/
+/var/
+
+// .git/
+// .gitignore/
+
+// .env.local 
+// docker-compose.override.yml
+
+// //  Fichiers Docker eux-mêmes (pas besoin dans l'image)
+// Dockerfile
+// docker-compose.yml
+// docker/
+

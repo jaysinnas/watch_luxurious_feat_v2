@@ -3,7 +3,6 @@
 namespace App\Entity;
 
 use App\Repository\OrderItemRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OrderItemRepository::class)]
@@ -15,12 +14,12 @@ class OrderItem
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?int $quantity = null;
+    private ?int $quantity = 0;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
-    private ?string $unitPrice = null;
+    #[ORM\Column(type: 'decimal', precision: 10, scale: 2)]
+    private ?string $price = null; // ✅ renommé
 
-    #[ORM\ManyToOne(inversedBy: 'orderItems')]
+    #[ORM\ManyToOne(inversedBy: 'items')] // ✅ correspond à Order
     #[ORM\JoinColumn(nullable: false)]
     private ?Order $orderRef = null;
 
@@ -33,27 +32,26 @@ class OrderItem
         return $this->id;
     }
 
-    public function getQuantity(): ?int
+    public function getQuantity(): int
     {
-        return $this->quantity;
+        return $this->quantity ?? 0;
     }
 
     public function setQuantity(int $quantity): static
     {
         $this->quantity = $quantity;
-
         return $this;
     }
 
-    public function getUnitPrice(): ?string
+    // ✅ utilisé dans Order::getTotal()
+    public function getUnitPrice(): float
     {
-        return $this->unitPrice;
+        return (float) $this->price;
     }
 
-    public function setUnitPrice(string $unitPrice): static
+    public function setUnitPrice(string $price): static
     {
-        $this->unitPrice = $unitPrice;
-
+        $this->price = $price;
         return $this;
     }
 
@@ -65,7 +63,6 @@ class OrderItem
     public function setOrderRef(?Order $orderRef): static
     {
         $this->orderRef = $orderRef;
-
         return $this;
     }
 
@@ -77,7 +74,6 @@ class OrderItem
     public function setProduct(?Product $product): static
     {
         $this->product = $product;
-
         return $this;
     }
 }

@@ -95,6 +95,7 @@ class PaymentController extends AbstractController
 
             $this->em->flush();
             $this->mailerService->sendOrderConfirmation($order);
+            dd('SENT');
         }
     }
 

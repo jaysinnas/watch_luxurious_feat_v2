@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique des cookies
+{% endblock %}
+
+{% block body %}
+
+	<div class="cookies-page">
+
+		<h1>Politique des cookies</h1>
+
+		<p>
+			Ce site utilise des cookies afin d’améliorer votre expérience utilisateur,
+			        analyser le trafic et proposer des contenus adaptés.
+		</p>
+
+		<h2>Qu’est-ce qu’un cookie ?</h2>
+		<p>
+			Un cookie est un petit fichier stocké sur votre appareil lorsque vous visitez un site web.
+		</p>
+
+		<h2>Utilisation des cookies</h2>
+		<ul>
+			<li>Amélioration de la navigation</li>
+			<li>Mesure d’audience</li>
+			<li>Fonctionnement du panier (si e-commerce)</li>
+		</ul>
+
+		<h2>Gestion des cookies</h2>
+		<p>
+			Vous pouvez accepter ou refuser les cookies à tout moment.
+		</p>
+
+		<div class="cookies-actions">
+
+			<a href="{{ path('cookies_accept') }}" class="btn btn-success btn-sm" >
+				Accepter les cookies
+			</a>
+
+			<a href="{{ path('cookies_refuse') }}" class="btn btn-danger btn-sm">
+				Refuser les cookies
+			</a>
+
+		</div>
+
+	</div>
+
+{% endblock %}

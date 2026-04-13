@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\OrderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
@@ -17,7 +16,7 @@ class Order
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    #[ORM\Column(type: 'decimal', precision: 10, scale: 2)]
     private ?string $total = null;
 
     #[ORM\Column(length: 50)]
@@ -39,12 +38,14 @@ class Order
     /**
      * @var Collection<int, OrderItem>
      */
-    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'orderRef', orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'orderRef', targetEntity: OrderItem::class, orphanRemoval: true, cascade: ['persist'])]
     private Collection $orderItems;
 
     public function __construct()
     {
         $this->orderItems = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->status = 'pending';
     }
 
     public function getId(): ?int
@@ -52,15 +53,21 @@ class Order
         return $this->id;
     }
 
-    public function getTotal(): ?string
+    // ✅ CALCUL TOTAL PROPRE
+    public function getTotal(): float
     {
-        return $this->total;
+        $total = 0.0;
+
+        foreach ($this->orderItems as $item) {
+            $total += (float)$item->getUnitPrice() * $item->getQuantity();
+        }
+
+        return $total;
     }
 
     public function setTotal(string $total): static
     {
         $this->total = $total;
-
         return $this;
     }
 
@@ -72,7 +79,6 @@ class Order
     public function setStatus(string $status): static
     {
         $this->status = $status;
-
         return $this;
     }
 
@@ -81,10 +87,9 @@ class Order
         return $this->stripeSessionId;
     }
 
-    public function setStripeSessionId(string $stripeSessionId): static
+    public function setStripeSessionId(?string $stripeSessionId): static
     {
         $this->stripeSessionId = $stripeSessionId;
-
         return $this;
     }
 
@@ -96,7 +101,6 @@ class Order
     public function setPaidAt(?\DateTimeImmutable $paidAt): static
     {
         $this->paidAt = $paidAt;
-
         return $this;
     }
 
@@ -108,7 +112,6 @@ class Order
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
 
@@ -120,7 +123,6 @@ class Order
     public function setUser(?User $user): static
     {
         $this->user = $user;
-
         return $this;
     }
 
@@ -132,22 +134,21 @@ class Order
         return $this->orderItems;
     }
 
-    public function addOrderItem(OrderItem $orderItem): static
+    public function addOrderItem(OrderItem $item): static
     {
-        if (!$this->orderItems->contains($orderItem)) {
-            $this->orderItems->add($orderItem);
-            $orderItem->setOrderRef($this);
+        if (!$this->orderItems->contains($item)) {
+            $this->orderItems->add($item);
+            $item->setOrderRef($this);
         }
 
         return $this;
     }
 
-    public function removeOrderItem(OrderItem $orderItem): static
+    public function removeOrderItem(OrderItem $item): static
     {
-        if ($this->orderItems->removeElement($orderItem)) {
-            // set the owning side to null (unless already changed)
-            if ($orderItem->getOrderRef() === $this) {
-                $orderItem->setOrderRef(null);
+        if ($this->orderItems->removeElement($item)) {
+            if ($item->getOrderRef() === $this) {
+                $item->setOrderRef(null);
             }
         }
 

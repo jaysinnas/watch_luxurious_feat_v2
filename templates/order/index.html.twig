@@ -34,8 +34,10 @@
 									<tr>
 										<td>
 											<div class="d-flex align-items-center">
+												{# Vérification du produit et de l'image #}
+
 												{% if item.product.images is not empty %}
-													<img src="/uploads/products/{{ item.product.images.first.filename }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;" class="me-3" alt="{{ item.product.name }}">
+													<img src="{{ asset('uploads/products/' ~ item.product.images.first.filename) }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;" class="me-3" alt="{{ item.product.name }}">
 												{% else %}
 													<div style="width: 60px; height: 60px; background: #333;
 														                                                    display: flex; align-items: center; justify-content: center;
