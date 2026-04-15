@@ -1,11 +1,18 @@
-<nav class="navbar navbar-expand-lg navbar-dark">
+{# <nav class="navbar navbar-dark">
 	<div class="container">
-		<a class="navbar-brand" href="{{ path('app_home') }}">⌚ WATCH LUXE</a>
+
+		<a class="navbar-brand" href="{{ path('app_home') }}">
+			⌚ WATCH LUXE
+		</a>
+
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
 			<span class="navbar-toggler-icon"></span>
 		</button>
-		<div class="collapse navbar-collapse" id="navbarNav">
-			<ul class="navbar-nav me-auto">
+
+		<div class="collapse navbar-collapse" id="navbarNav"> #}
+
+			{# LEFT MENU #}
+			{# <ul class="navbar-nav me-auto">
 				<li class="nav-item">
 					<a class="nav-link" href="{{ path('product_index') }}">Catalogue</a>
 				</li>
@@ -28,59 +35,56 @@
 				<li class="nav-item">
 					<a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
 				</li>
-			</ul>
-			<ul class="navbar-nav">
-                {# Barre de recherche #}
-             
-                <form method="GET" action="{{ path('app_search') }}" class="d-flex align-items-center me-3">
-                    <input type="text" name="q" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="🔍 Rechercher..." style="width: 180px; border-radius: 4px 0 0 4px;">
-                    <button type="submit" class="btn btn-gold btn-sm" style="border-radius: 0 4px 4px 0;">→</button>
-                </form>
+			</ul> #}
 
-                {# Panier #}
-                <li class="nav-item me-2 text-danger">
-                    <a class="nav-link" href="{{ path('cart_index') }}">
-                        🛒 Panier
-                        {% set cartCount = 0 %}
-                        {% if app.user %}
-                            {% for item in app.user.cart.items ?? [] %}
-                                {% set cartCount = cartCount + item.quantity %}
-                            {% endfor %}
-                        {% endif %}
-                      
-                        {% if cartItemCount is defined and cartItemCount > 0 %}
-                            <span style="background: #c9a84c; color: #000; border-radius: 50%;
-                                                    padding: 1px 7px; font-size: 0.75rem; font-weight: bold;">
-                                {{ cartItemCount }}
-                            </span>
-                        {% endif %}
+			{# SEARCH (HORS UL) #}
+			{# <form method="GET" action="{{ path('app_search') }}"
+				  class="d-flex align-items-center me-3 mt-2 mt-lg-0">
 
-                    </a>
-                </li>
+				<input type="text"
+					   name="q"
+					   class="form-control form-control-sm bg-dark text-white border-secondary"
+					   placeholder="🔍 Rechercher..."
+					   style="max-width: 160px;">
 
-				{# Compte #}
-				{% if app.user %}
+				<button type="submit" class="btn btn-gold btn-sm">
+					→
+				</button>
+			</form> #}
+
+			{# RIGHT MENU #}
+			{# <ul class="navbar-nav align-items-lg-center"> #}
+
+				{# PANIER #}
+				{# <li class="nav-item me-2">
+					<a class="nav-link" href="{{ path('cart_index') }}">
+						🛒 Panier
+
+						{% if cartItemCount is defined and cartItemCount > 0 %}
+							<span style="background:#c9a84c;color:#000;border-radius:50%;padding:1px 7px;font-size:0.75rem;font-weight:bold;">
+								{{ cartItemCount }}
+							</span>
+						{% endif %}
+					</a>
+				</li> #}
+
+				{# COMPTE #}
+				{# {% if app.user %}
 					<li class="nav-item dropdown">
 						<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-							👤
-							{{ app.user.firstName }}
+							👤 {{ app.user.firstName }}
 						</a>
+
 						<ul class="dropdown-menu dropdown-menu-dark">
-							<li>
-								<a class="dropdown-item" href="{{ path('app_account') }}">Mon compte</a>
-							</li>
-							<li>
-								<a class="dropdown-item" href="{{ path('account_orders') }}">Mes commandes</a>
-							</li>
+							<li><a class="dropdown-item" href="{{ path('app_account') }}">Mon compte</a></li>
+							<li><a class="dropdown-item" href="{{ path('account_orders') }}">Mes commandes</a></li>
+
 							{% if is_granted('ROLE_ADMIN') %}
-								<li>
-									<a class="dropdown-item" href="{{ path('admin') }}">Administration</a>
-								</li>
+								<li><a class="dropdown-item" href="{{ path('admin') }}">Administration</a></li>
 							{% endif %}
+
 							<li><hr class="dropdown-divider"></li>
-							<li>
-								<a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a>
-							</li>
+							<li><a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a></li>
 						</ul>
 					</li>
 				{% else %}
@@ -88,10 +92,83 @@
 						<a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link btn-gold px-3 rounded" href="{{ path('app_register') }}">S'inscrire</a>
+						<a class="nav-link btn-gold px-3 rounded" href="{{ path('app_register') }}">
+							S'inscrire
+						</a>
 					</li>
 				{% endif %}
 			</ul>
 		</div>
+	</div>
+</nav> #}
+
+<nav class="navbar navbar-dark" style="background:#000; border-bottom:1px solid #c9a84c; width:100%;">
+	<div style="display:flex; align-items:center; width:100%; padding:0 12px; gap:6px; flex-wrap:nowrap;">
+
+		{# BRAND #}
+		<a href="{{ path('app_home') }}" style="color:#c9a84c; font-size:1.3rem; letter-spacing:2px; white-space:nowrap; text-decoration:none; font-family:Georgia,serif; flex-shrink:0;">
+			⌚ WATCH LUXE
+		</a>
+
+		{# MENU GAUCHE #}
+		<a href="{{ path('product_index') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0;">Catalogue</a>
+		<a href="{{ path('product_homme') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0;">Homme</a>
+		<a href="{{ path('product_femme') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0;">Femme</a>
+		<a href="{{ path('product_luxurious') }}" style="text-decoration:none; flex-shrink:0; padding:0 4px;">
+			<span style="background:#c9a84c; color:#000; padding:3px 8px; border-radius:4px; font-size:0.82rem; font-weight:bold; white-space:nowrap;">Luxurious</span>
+		</a>
+		<a href="{{ path('product_promotion') }}" style="text-decoration:none; flex-shrink:0; padding:0 4px;">
+			<span style="background:#c0392b; color:#fff; padding:3px 8px; border-radius:4px; font-size:0.82rem; font-weight:bold; white-space:nowrap;">Promotions</span>
+		</a>
+		<a href="{{ path('app_contact') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0;">Contact</a>
+
+		{# SPACER #}
+		<div style="flex:1;"></div>
+
+		{# RECHERCHE #}
+		<form method="GET" action="{{ path('app_search') }}" style="display:flex; align-items:center; flex-shrink:0;">
+			<input type="text" name="q" style="width:120px; background:#1a1a1a; color:#fff; border:1px solid #555; border-radius:4px; padding:4px 8px; font-size:0.82rem;" placeholder="🔍 Rechercher...">
+			<button type="submit" style="background:#c9a84c; color:#000; border:none; padding:4px 10px; border-radius:4px; margin-left:4px; font-weight:bold; cursor:pointer; flex-shrink:0;">→</button>
+		</form>
+
+		{# PANIER #}
+		<a href="{{ path('cart_index') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0; text-align:center; line-height:1.2;">
+			🛒<br><span style="font-size:0.7rem;">Panier</span>
+			{% if cartItemCount is defined and cartItemCount > 0 %}
+				<span style="background:#c9a84c;color:#000;border-radius:50%;padding:1px 5px;font-size:0.7rem;font-weight:bold;">{{ cartItemCount }}</span>
+			{% endif %}
+		</a>
+
+		{# COMPTE #}
+		{% if app.user %}
+			<div class="dropdown" style="flex-shrink:0;">
+				<a style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; cursor:pointer;" href="#" data-bs-toggle="dropdown">
+					👤
+					{{ app.user.firstName }}
+					▾
+				</a>
+				<ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+					<li>
+						<a class="dropdown-item" href="{{ path('app_account') }}">Mon compte</a>
+					</li>
+					<li>
+						<a class="dropdown-item" href="{{ path('account_orders') }}">Mes commandes</a>
+					</li>
+					{% if is_granted('ROLE_ADMIN') %}
+						<li>
+							<a class="dropdown-item" href="{{ path('admin') }}">Administration</a>
+						</li>
+					{% endif %}
+					<li><hr class="dropdown-divider"></li>
+					<li>
+						<a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a>
+					</li>
+				</ul>
+			</div>
+		{% else %}
+			<a href="{{ path('app_login') }}" style="color:#f5f5f5; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:0 6px; flex-shrink:0;">Connexion</a>
+			<a href="{{ path('app_register') }}" style="background:#c9a84c; color:#000; font-size:0.82rem; white-space:nowrap; text-decoration:none; padding:5px 12px; border-radius:4px; font-weight:bold; flex-shrink:0;">S'inscrire</a>
+		{% endif %}
+
 	</div>
 </nav>
