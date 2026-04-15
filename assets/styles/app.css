@@ -2,3 +2,43 @@ body {
     background-color: skyblue;
 }
 
+/* navbar-home page */
+
+/* Personnalisation des couleurs */
+.navbar-dark .navbar-brand {
+  color: #c5a04d; /* Votre doré */
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #fff;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #c5a04d;
+}
+
+/* Personnalisation du bouton "Luxurious" */
+.nav-link.bg-warning {
+  background-color: #c5a04d !important;
+  color: #000 !important;
+}
+
+/* Personnalisation du bouton "Promotions" */
+.nav-link.bg-danger {
+  background-color: #d9534f !important; /* Rouge Bootstrap par défaut, ajuster si nécessaire */
+}
+
+/* Ajustements pour la barre de recherche sur mobile */
+@media (max-width: 991px) {
+  .navbar-nav {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .navbar-nav .nav-item {
+      text-align: center; /* Centrer les liens sur mobile */
+      margin-bottom: 0.5rem;
+  }
+  .d-flex.mb-2 {
+    width: 100%; /* Barre de recherche pleine largeur sur mobile */
+  }
+}

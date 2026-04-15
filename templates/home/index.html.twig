@@ -6,22 +6,34 @@
 {% block body %}
 
 	{# Hero Section #}
-<div style="background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%); min-height: calc(80vh - 60px); display: flex; align-items: center; border-bottom: 1px solid #c9a84c;">
-
+	<div style="background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%); min-height: 80vh; display: flex; align-items: center; border-bottom: 1px solid #c9a84c;" class="py-5">
 		<div class="container text-center px-3">
-			<p style="color: #c9a84c; letter-spacing: 5px; font-size: 0.9rem;">COLLECTION EXCLUSIVE</p>
-			<h1 class="display-4 fw-bold" style="font-size: 4rem; font-weight: bold; letter-spacing: 3px;">L'ART DU TEMPS</h1>
-			<p style="color: #999; font-size: 1.2rem; max-width: 500px; margin: 0 auto 2rem;">
+			<p class="text-uppercase mb-2" style="color: #c9a84c; letter-spacing: 5px; font-size: 0.8rem;">
+				COLLECTION EXCLUSIVE
+			</p>
+
+			{# Utilisation de display-2 pour le responsive automatique et réduction de la taille sur mobile #}
+			<h1 class="display-3 fw-bold mb-3 text-white" style="letter-spacing: 3px;">
+				L'ART DU TEMPS
+			</h1>
+
+			<p class="mx-auto mb-4 text-muted" style="font-size: 1.2rem; max-width: 500px; filter: blur(1px);"></p>
 				Découvrez notre collection de montres de luxe pour hommes et femmes
 			</p>
-			<a href="{{ path('product_index') }}" class="btn btn-gold btn-lg px-5 py-3 me-3">
-				Découvrir la collection
-			</a>
-			<a href="{{ path('product_luxurious') }}" class="btn btn-outline-gold btn-lg px-5 py-3">
-				Collection Luxurious
-			</a>
+
+			{# Groupement des boutons avec flex-column sur mobile et flex-row sur desktop #}
+			<div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
+				<a href="{{ path('product_index') }}" class="btn btn-gold btn-lg px-lg-5 py-3 w-100 w-md-auto">
+					Découvrir la collection
+				</a>
+				<a href="{{ path('product_luxurious') }}" class="btn btn-outline-gold btn-lg px-lg-5 py-3 w-100 w-md-auto">
+					Collection Luxurious
+				</a>
+			</div>
 		</div>
 	</div>
+
+
 
 	{# Catégories #}
 	<div class="container mt-5">
